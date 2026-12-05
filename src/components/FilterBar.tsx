@@ -18,7 +18,15 @@ export function FilterBar({ value, onChange }: { value: Filter; onChange: (f: Fi
             onPress={() => onChange(filter)}
             style={[styles.button, { borderColor: color }, selected && { backgroundColor: color }]}
           >
-            <Text style={[styles.text, { color: selected ? colors.background : color }]}>{filter}</Text>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+              allowFontScaling={false}
+              style={[styles.text, { color: selected ? colors.background : color }]}
+            >
+              {filter}
+            </Text>
           </Pressable>
         );
       })}
@@ -27,7 +35,7 @@ export function FilterBar({ value, onChange }: { value: Filter; onChange: (f: Fi
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: 6 },
-  button: { flex: 1, padding: 10, borderWidth: 1.5, borderRadius: 20, alignItems: "center" },
-  text: { fontSize: 12, fontWeight: "700" },
+  row: { flexDirection: "row", gap: 4 },
+  button: { flex: 1, paddingVertical: 10, paddingHorizontal: 4, borderWidth: 1.5, borderRadius: 20, alignItems: "center" },
+  text: { width: "100%", textAlign: "center", fontSize: 12, fontWeight: "700" },
 });

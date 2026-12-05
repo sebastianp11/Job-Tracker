@@ -22,13 +22,13 @@ export function ApplicationForm({ defaultValues, submitLabel, onSubmit, onDelete
   });
 
   const status = watch("status");
+  const offerAmount = watch("offerAmount");
 
   const chooseStatus = (newStatus: ApplicationFormValues["status"], onChange: (s: string) => void) => {
     onChange(newStatus);
-    // Clear the fields that are hidden for the new status
+    // Clear the interview date when it is hidden for the new status
     if (newStatus !== "Interview") setValue("interviewDate", "");
-    if (newStatus !== "Offer") setValue("offerAmount", "");
-    clearErrors(["interviewDate", "offerAmount"]);
+    clearErrors("interviewDate");
   };
 
   return (
@@ -65,7 +65,13 @@ export function ApplicationForm({ defaultValues, submitLabel, onSubmit, onDelete
                     field.value === s && { backgroundColor: STATUS_COLORS[s] },
                   ]}
                 >
-                  <Text style={[styles.statusText, { color: field.value === s ? colors.background : STATUS_COLORS[s] }]}>
+                  <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.7}
+                    allowFontScaling={false}
+                    style={[styles.statusText, { color: field.value === s ? colors.background : STATUS_COLORS[s] }]}
+                  >
                     {s}
                   </Text>
                 </Pressable>
@@ -83,7 +89,8 @@ export function ApplicationForm({ defaultValues, submitLabel, onSubmit, onDelete
             autoCapitalize="none"
           />
         )}
-        {status === "Offer" && (
+        {/* Shown for Offer, or while an offer amount is still typed in, so rule 6 can show its message */}
+        {(status === "Offer" || offerAmount !== "") && (
           <FormField
             control={control}
             name="offerAmount"
@@ -128,9 +135,9 @@ const styles = StyleSheet.create({
   content: { padding: 16, gap: 14, paddingBottom: 48 },
   section: { backgroundColor: colors.surface, borderRadius: 12, padding: 14, gap: 14 },
   sectionTitle: { fontSize: 16, fontWeight: "700", color: colors.text },
-  statusRow: { flexDirection: "row", gap: 6 },
-  statusButton: { flex: 1, padding: 12, borderWidth: 1.5, borderRadius: 8, alignItems: "center" },
-  statusText: { fontSize: 13, fontWeight: "700" },
+  statusRow: { flexDirection: "row", gap: 4 },
+  statusButton: { flex: 1, paddingVertical: 12, paddingHorizontal: 4, borderWidth: 1.5, borderRadius: 8, alignItems: "center" },
+  statusText: { width: "100%", textAlign: "center", fontSize: 13, fontWeight: "700" },
   saveButton: { backgroundColor: colors.primary, padding: 14, borderRadius: 10, alignItems: "center" },
   saveText: { color: "#fff", fontSize: 16, fontWeight: "700" },
   deleteButton: { borderWidth: 1.5, borderColor: colors.danger, padding: 14, borderRadius: 10, alignItems: "center" },
